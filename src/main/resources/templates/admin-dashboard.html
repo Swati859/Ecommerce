@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        h1 {
+            color: #333;
+        }
+        .top-bar {
+            margin-bottom: 20px;
+        }
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        img {
+            width: 80px;
+            height: auto;
+        }
+    </style>
+</head>
+<body>
+<h1>Admin Dashboard</h1>
+
+<div class="top-bar">
+    <a class="btn" th:href="@{/admin/product/add}">➕ Add New Product</a>
+    <a class="btn" th:href="@{/admin/orders}">📦 View Orders</a>
+</div>
+
+<h2>Product List</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Image</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.description}"></td>
+        <td th:text="${product.price}"></td>
+        <td>
+            <img th:src="@{'/images/' + ${product.imageName}}" alt="Product Image"/>
+        </td>
+        <td>
+            <a class="btn" th:href="@{'/admin/product/edit/' + ${product.id}}">✏ Edit</a>
+            <a class="btn" th:href="@{'/admin/product/delete/' + ${product.id}}"
+               onclick="return confirm('Are you sure you want to delete this product?')">🗑 Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
